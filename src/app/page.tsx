@@ -7,6 +7,7 @@ import { CopyEmail } from "@/components/copy-email";
 import { ProjectCard } from "@/components/project-card";
 import { Typewriter } from "@/components/typewriter";
 import { ToolLogo } from "@/components/tool-logo";
+import { CredentialBadge } from "@/components/credential-badge";
 import { profile } from "@/content/profile";
 import { experience } from "@/content/experience";
 import { projects } from "@/content/projects";
@@ -59,6 +60,7 @@ function SectionHeading({
 export default function HomePage() {
   // Top three entries = the recruiter's fast summary.
   const highlights = experience.slice(0, 3);
+  const publication = projects.find((project) => project.slug === "course-recommender");
 
   return (
     <main id="main" className="flex-1">
@@ -99,6 +101,13 @@ export default function HomePage() {
             <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">
               {profile.intro}
             </p>
+            <p className="mt-5 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+              <span className="text-ink">{profile.letterhead[0]}</span>
+              <span aria-hidden="true" className="text-accent">·</span>
+              <span className="text-muted">{profile.letterhead[1]}</span>
+              <span aria-hidden="true" className="text-accent max-sm:hidden">·</span>
+              <span className="text-accent">{profile.availability}</span>
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/projects" variant="primary">
                 View projects
@@ -107,6 +116,14 @@ export default function HomePage() {
                 Get in touch
               </Button>
             </div>
+            {publication?.link && (
+              <div className="mt-5">
+                <CredentialBadge
+                  label={profile.publicationBadge}
+                  href={publication.link.href}
+                />
+              </div>
+            )}
           </div>
 
           <aside
@@ -116,7 +133,7 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
               Toolkit
             </p>
-            <ul className="mt-5 grid grid-cols-4 gap-3">
+            <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {profile.toolkit.map((name, i) => (
                 <ToolLogo key={name} name={name} index={i} />
               ))}

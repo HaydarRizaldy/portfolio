@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+
+type AccentColors = {
+  hue: number;
+  light: string;
+  dark: string;
+  softLight: string;
+  softDark: string;
+};
+
+const DEFAULT_HUE = 174; // original teal
+const PRESETS = [
+  { hue: DEFAULT_HUE, label: "Original teal", color: "var(--accent)" },
+  { hue: 212, label: "Blue", color: "hsl(212 78% 42%)" },
+  { hue: 265, label: "Violet", color: "hsl(265 78% 42%)" },
+  { hue: 155, label: "Emerald", color: "hsl(155 78% 42%)" },
+  { hue: 35, label: "Amber", color: "hsl(35 78% 42%)" },
+  { hue: 348, label: "Rose", color: "hsl(348 78% 42%)" },
+] as const;
+
+function colorsForHue(hue: number): AccentColors {
+  return {
+    hue,
+    light: `hsl(${hue} 78% 28%)`,
+    dark: `hsl(${hue} 78% 58%)`,
+    softLight: `hsl(${hue} 45% 92%)`,
+    softDark: `hsl(${hue} 38% 16%)`,
+  };
+}
+
+// Tiny external store for the slider value. Reading it through
+// useSyncExternalStore keeps the server and first client render identical.
+let currentHue = DEFAULT_HUE;
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
+const getSnapshot = () => currentHue;
+const getServerSnapshot = () => DEFAULT_HUE;
+const setHue = (hue: number) => {
+  currentHue = hue;
+  listeners.forEach((listener) => listener());
+};
+
+/**
+ * Live accent-colour control. It sets four theme-specific CSS variables, so
+ * the light/dark switch keeps working and the original teal is the default
+ * (the CSS fallbacks). Nothing else in the design changes.
+ */
+export function AccentPicker() {
+  const [open, setOpen] = useState(false);
+  const hue = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const paint = (colors: AccentColors) => {
+    const root = document.documentElement;
+    root.style.setProperty("--accent-light", colors.light);
+    root.style.setProperty("--accent-dark", colors.dark);
+    root.style.setProperty("--accent-soft-light", colors.softLight);
+    root.style.setProperty("--accent-soft-dark", colors.softDark);
+  };
+
+  // Restore after hydration with the same values the pre-paint script applied.
+  useEffect(() => {
+    const saved = localStorage.getItem("accent-colors");
+    if (!saved) return;
+    try {
+      const colors = JSON.parse(saved) as AccentColors;
+      if (Number.isFinite(colors.hue)) setHue(colors.hue);
+      paint(colors);
+    } catch {
+      // Ignore a malformed saved value and keep the original teal.
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [open]);
+
+  const apply = (value: number) => {
+    const colors = colorsForHue(value);
+    setHue(value);
+    paint(colors);
+    try {
+      localStorage.setItem("accent-colors", JSON.stringify(colors));
+    } catch {
+      // Storage disabled — the colour still applies for this session.
+    }
+  };
+
+  const reset = () => {
+    const root = document.documentElement;
+    ["--accent-light", "--accent-dark", "--accent-soft-light", "--accent-soft-dark"].forEach((key) =>
+      root.style.removeProperty(key),
+    );
+    localStorage.removeItem("accent-colors");
+    setHue(DEFAULT_HUE);
+  };
+
+  return (
+    <div ref={rootRef} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((wasOpen) => !wasOpen)}
+        aria-label="Change accent colour"
+        aria-expanded={open}
+        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink/40"
+      >
+        <span
+          aria-hidden="true"
+          className="size-4 rounded-full border border-line"
+          style={{ backgroundColor: "var(--accent)" }}
+        />
+      </button>
+
+      {open && (
+        <div className="absolute right-0 top-12 z-50 w-64 rounded-lg border border-line bg-surface p-4 shadow-xl">
+          <p className="text-xs font-semibold text-muted">Accent colour</p>
+          <input
+            type="range"
+            min={0}
+            max={360}
+            value={hue}
+            onChange={(event) => apply(Number(event.target.value))}
+            aria-label="Accent hue"
+            className="mt-3 w-full cursor-pointer"
+            style={{ accentColor: "var(--accent)" }}
+          />
+          <div className="mt-3 flex flex-wrap gap-2">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => apply(preset.hue)}
+                aria-label={`${preset.label} accent`}
+                aria-pressed={hue === preset.hue}
+                className={`size-6 rounded-full border transition-transform hover:scale-110 ${
+                  hue === preset.hue ? "border-ink" : "border-line"
+                }`}
+                style={{ backgroundColor: preset.color }}
+              />
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={reset}
+            className="mt-4 text-xs text-muted underline-offset-4 hover:text-ink hover:underline"
+          >
+            Reset to original teal
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

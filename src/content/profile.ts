@@ -14,6 +14,11 @@ export const profile = {
   headline: "Make the data work.",
   intro:
     "Data engineer focused on analytics, data engineering, and applied automation — currently an intern at ALVA Digital Network. Previously supported bank-wide master data management at CIMB Niaga and shipped an interactive reporting stack on Vercel.",
+  // Verified copy already used in the contact section; surfaced in the hero so
+  // recruiters see availability without scrolling.
+  availability: "Open to data, analytics, and related opportunities",
+  // Verified in projects.ts (course-recommender): first author, IEEE ICITISEE 2025.
+  publicationBadge: "First-author paper · IEEE ICITISEE 2025",
   // Hero terminal greeting. The second line cycles through `typewriter`.
   // Mirrors the GitHub profile typing banner (README.md) — keep both in sync.
   greeting: "Hi, I'm Haydar Rizaldy 👋",

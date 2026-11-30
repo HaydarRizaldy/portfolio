@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Project } from "@/content/projects";
+import { ProjectDiagram } from "@/components/project-diagram";
 
 /**
  * Project card shared by Home (featured) and /projects (listing).
@@ -29,17 +30,21 @@ export function ProjectCard({
       href={`/projects/${project.slug}`}
       className={`group flex h-full flex-col rounded-2xl border border-line card-spotlight p-6 hover:border-ink/30 ${className}`}
     >
-      {showVisual && visual && (
+      {showVisual && (project.diagram || visual) && (
         <span className="mb-6 block aspect-video overflow-hidden rounded-xl border border-line">
-          <Image
-            src={visual.src}
-            alt={visual.alt}
-            width={visual.width}
-            height={visual.height}
-            className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
-            sizes="(min-width: 72rem) 68rem, 100vw"
-            priority={priority}
-          />
+          {project.diagram ? (
+            <ProjectDiagram project={project} variant="card" />
+          ) : visual ? (
+            <Image
+              src={visual.src}
+              alt={visual.alt}
+              width={visual.width}
+              height={visual.height}
+              className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+              sizes="(min-width: 72rem) 68rem, 100vw"
+              priority={priority}
+            />
+          ) : null}
         </span>
       )}
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">

@@ -18,6 +18,14 @@ export type Project = {
   tags: string[];
   // First visual is the card thumbnail; two or more show as slides on the case study.
   visuals?: Visual[];
+  // For projects without an approved screenshot: a clearly labelled diagram or
+  // citation card. Never presented as a real application screen.
+  diagram?: {
+    kind: "citation" | "workflow";
+    subtitle?: string;
+    steps?: string[];
+    caption: string;
+  };
   challenge: string;
   solution: string;
   capabilities: Capability[];
@@ -243,6 +251,12 @@ export const projects: Project[] = [
     role: "First author — research & recommendation modeling",
     cardLabel: "IEEE paper · First author",
     tags: ["Research", "Recommender Systems", "Clustering"],
+    diagram: {
+      kind: "citation",
+      subtitle: "IEEE ICITISEE 2025 · pp. 181–186",
+      caption:
+        "Citation card — publication details and DOI, not a product screenshot.",
+    },
     challenge:
       "Online course platforms treat every learner the same; coarse popularity-based suggestions miss individual skill needs, so capable learners plateau and material about the right topic never reaches them.",
     solution:
@@ -288,6 +302,17 @@ export const projects: Project[] = [
     role: "Data Science Virtual Intern — ID/X Partners",
     cardLabel: "Internship project",
     tags: ["Machine Learning", "Classification"],
+    diagram: {
+      kind: "workflow",
+      steps: [
+        "Loan applications",
+        "Preprocessing",
+        "Feature engineering",
+        "Model development & evaluation",
+      ],
+      caption:
+        "Workflow diagram — the stages described in this case study, not a product screenshot.",
+    },
     challenge:
       "Lenders need to judge application risk on the full picture of behavior and capacity — income, credit history, and loan purpose — which manual screening handles slowly and inconsistently.",
     solution:

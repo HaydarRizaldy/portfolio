@@ -4,7 +4,9 @@ import { Container } from "@/components/container";
 import { PageHeader } from "@/components/page-header";
 import { Timeline } from "@/components/timeline";
 import { Button } from "@/components/button";
+import { CredentialBadge } from "@/components/credential-badge";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { education } from "@/content/education";
 import { skillGroups, certifications, languages } from "@/content/skills";
@@ -17,6 +19,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function AboutPage() {
+  const publication = projects.find((project) => project.slug === "course-recommender");
+
   return (
     <main id="main" className="flex-1">
       <Container className="py-20 sm:py-28">
@@ -28,6 +32,15 @@ export default function AboutPage() {
             {profile.intro}
           </p>
         </PageHeader>
+
+        {publication?.link && (
+          <div className="mt-6">
+            <CredentialBadge
+              label={profile.publicationBadge}
+              href={publication.link.href}
+            />
+          </div>
+        )}
 
         <section className="mt-16" aria-labelledby="experience-heading">
           <h2

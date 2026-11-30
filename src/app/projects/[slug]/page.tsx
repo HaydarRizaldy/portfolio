@@ -6,7 +6,10 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { Button } from "@/components/button";
 import { VisualGallery } from "@/components/visual-gallery";
+import { ProjectDiagram } from "@/components/project-diagram";
 import { projects, type Project } from "@/content/projects";
+import { technicalNotes } from "@/content/technical-notes";
+import { TechnicalNotes } from "@/components/technical-notes";
 
 /**
  * Case-study template. Section order is fixed by PRD 6:
@@ -14,6 +17,11 @@ import { projects, type Project } from "@/content/projects";
  * my contribution → technical details.
  * On wide screens an "At a glance" aside sits beside the sections.
  */
+// Each case study is entirely URL-dependent (all content comes from `slug`).
+// Opt out of the instant App Shell so Next 16 doesn't flag `await params`
+// outside Suspense; these five pages are fully prerendered anyway.
+export const instant = false;
+
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }
@@ -104,7 +112,11 @@ export default async function CaseStudyPage({
         </header>
 
         {/* 2. Visual — real approved imagery only; never a fabricated screenshot. */}
-        {project.visuals?.length ? <VisualGallery visuals={project.visuals} /> : null}
+        {project.diagram ? (
+          <ProjectDiagram project={project} variant="full" />
+        ) : project.visuals?.length ? (
+          <VisualGallery visuals={project.visuals} />
+        ) : null}
 
         <div className="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_17rem]">
           <div className="space-y-10">
@@ -121,6 +133,12 @@ export default async function CaseStudyPage({
                 {project.solution}
               </p>
             </Section>
+
+            {technicalNotes[project.slug] && (
+              <Section id="how-it-works" label="How it works">
+                <TechnicalNotes note={technicalNotes[project.slug]} />
+              </Section>
+            )}
 
             {/* 5. Key capabilities */}
             <Section id="capabilities" label="Key capabilities">

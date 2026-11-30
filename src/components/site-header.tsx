@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/button";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { AccentPicker } from "@/components/accent-picker";
 import { LogoMark } from "@/components/logo-mark";
 import { profile } from "@/content/profile";
 
@@ -78,6 +79,7 @@ export function SiteHeader() {
             Email me
           </Button>
 
+          <AccentPicker />
           <ThemeToggle />
 
           <button

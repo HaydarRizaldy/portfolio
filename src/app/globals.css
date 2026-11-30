@@ -5,6 +5,8 @@
  * Space Grotesk display + Inter body; cool-gray light ground, ink text,
  * single teal-green accent. Dark theme swaps the same variables under
  * [data-theme="dark"]; `@theme inline` keeps Tailwind utilities theme-aware.
+ * The accent can be overridden live by the colour slider; the fallbacks are
+ * the original teal values.
  */
 
 :root {
@@ -13,8 +15,8 @@
   --ink: #16191d;
   --muted: #5b6470;
   --line: #e2e6ea;
-  --accent: #0f766e;
-  --accent-soft: #e6f2ef;
+  --accent: var(--accent-light, #0f766e);
+  --accent-soft: var(--accent-soft-light, #e6f2ef);
   /* Card corner glow — teal reads stronger on dark, so each theme sets its own mix. */
   --card-glow: color-mix(in oklab, var(--accent) 16%, transparent);
 }
@@ -25,8 +27,8 @@
   --ink: #e7eaee;
   --muted: #97a1ac;
   --line: #272d33;
-  --accent: #2dd4bf;
-  --accent-soft: #173a35;
+  --accent: var(--accent-dark, #2dd4bf);
+  --accent-soft: var(--accent-soft-dark, #173a35);
   --card-glow: color-mix(in oklab, var(--accent) 14%, transparent);
 }
 
@@ -51,6 +53,14 @@
 @utility card-glow {
   background-color: var(--surface);
   background-image: radial-gradient(120% 90% at 0% 0%, var(--card-glow), transparent 60%);
+}
+
+/* Toolkit names are tooltips on hover-capable screens. Touch screens have no
+   hover, so show the label under each tile instead. */
+@media (hover: none) {
+  .tool-label {
+    display: block !important;
+  }
 }
 
 /* Typewriter block cursor. The reduced-motion block below freezes it. */

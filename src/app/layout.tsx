@@ -30,7 +30,7 @@ const firaCode = Fira_Code({
  * has an explicit choice, otherwise from the OS preference. The media-query
  * listener keeps the site in sync with OS changes when no choice is saved.
  */
-const themeScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t);var m=window.matchMedia("(prefers-color-scheme: dark)");m.addEventListener("change",function(e){try{if(!localStorage.getItem("theme")){d.setAttribute("data-theme",e.matches?"dark":"light")}}catch(x){}})}catch(e){}})();`;
+const themeScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}d.setAttribute("data-theme",t);var c=localStorage.getItem("accent-colors");if(c){try{var o=JSON.parse(c);d.style.setProperty("--accent-light",o.light);d.style.setProperty("--accent-dark",o.dark);d.style.setProperty("--accent-soft-light",o.softLight);d.style.setProperty("--accent-soft-dark",o.softDark)}catch(x){}}var m=window.matchMedia("(prefers-color-scheme: dark)");m.addEventListener("change",function(e){try{if(!localStorage.getItem("theme")){d.setAttribute("data-theme",e.matches?"dark":"light")}}catch(x){}})}catch(e){}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

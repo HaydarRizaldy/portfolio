@@ -58,7 +58,7 @@ export function ToolLogo({ name, index }: { name: string; index: number }) {
   const d = paths[name];
   return (
     <li
-      className="group rise-in relative flex justify-center"
+      className="group rise-in relative flex flex-col items-center"
       style={{ "--i": index, "--rise-step": "45ms", "--rise-start": "400ms", "--brand": brand[name] } as CSSProperties}
     >
       <span className="grid size-11 place-items-center rounded-xl border border-line bg-surface text-ink transition-[color,border-color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:border-ink/30 group-hover:text-[var(--brand,var(--ink))]">
@@ -73,6 +73,14 @@ export function ToolLogo({ name, index }: { name: string; index: number }) {
         )}
       </span>
       <span className="sr-only">{name}</span>
+      {/* Touch screens have no hover, so the tooltip below never appears there.
+          This label is shown by CSS on hover-none devices and small screens. */}
+      <span
+        aria-hidden="true"
+        className="tool-label mt-2 block max-w-full text-center text-[0.6rem] leading-tight text-muted sm:hidden"
+      >
+        {name}
+      </span>
       <span
         aria-hidden="true"
         className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md bg-ink px-2 py-1 text-[0.7rem] font-medium text-background opacity-0 shadow-sm transition-[opacity,translate] duration-150 group-hover:translate-y-0 group-hover:opacity-100"
