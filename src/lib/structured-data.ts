@@ -44,6 +44,7 @@ export function projectStructuredData(project: Project) {
         },
         sameAs: project.link?.href,
         keywords: [...project.tags, ...project.tech],
+        ...(project.datePublished ? { datePublished: project.datePublished } : {}),
       }
     : {
         "@type": "CreativeWork",
@@ -69,6 +70,29 @@ export function projectStructuredData(project: Project) {
     description: project.summary,
     isPartOf: { "@id": `${siteUrl}/#website` },
     about: { "@id": `${siteUrl}/#person` },
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteUrl,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Projects",
+          item: `${siteUrl}/projects`,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: project.title,
+          item: url,
+        },
+      ],
+    },
     mainEntity,
     inLanguage: "en",
   };

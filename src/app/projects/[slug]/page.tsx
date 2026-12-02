@@ -101,6 +101,16 @@ export default async function CaseStudyPage({
             {project.summary}
           </p>
           <p className="mt-3 text-sm font-medium text-ink">{project.role}</p>
+          <dl className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+            <div>
+              <dt className="inline text-xs text-muted">Status: </dt>
+              <dd className="inline text-ink">{project.statusLabel}</dd>
+            </div>
+            <div>
+              <dt className="inline text-xs text-muted">Access: </dt>
+              <dd className="inline text-ink">{project.accessLabel}</dd>
+            </div>
+          </dl>
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
             {project.tags.map((tag) => (
               <li

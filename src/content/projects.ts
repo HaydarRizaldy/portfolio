@@ -15,6 +15,8 @@ export type Project = {
   summary: string; // one-sentence value proposition for the listing card
   role: string;
   cardLabel: string; // short "type · role" eyebrow for cards; full `role` shows on the case study
+  statusLabel: string;
+  accessLabel: string;
   tags: string[];
   // First visual is the card thumbnail; two or more show as slides on the case study.
   visuals?: Visual[];
@@ -36,6 +38,7 @@ export type Project = {
   authors?: string;
   tech: string[];
   link?: { label: string; href: string; shortLabel?: string };
+  datePublished?: string;
   repositoryNote?: string;
 };
 
@@ -47,6 +50,8 @@ export const projects: Project[] = [
       "A hosted, team-shared app that queues Instagram and TikTok comment scraping and thumbnail downloads on a server worker — compressing a manual campaign workflow by an estimated 83%.",
     role: "Sole Developer & Project Creator — internal tool, built end-to-end",
     cardLabel: "Internal tool · Sole developer",
+    statusLabel: "Built for internal use",
+    accessLabel: "Private repository",
     tags: ["Automation", "Web App", "Queues"],
     visuals: [
       {
@@ -123,6 +128,8 @@ export const projects: Project[] = [
       "An internal web app that plays TikTok Shop (yellow-cart) videos on desktop — with details, MP4 download, and the post's comments — where TikTok normally shows them only in its mobile app.",
     role: "Sole Developer & Project Creator — internal tool, built end-to-end",
     cardLabel: "Internal tool · Sole developer",
+    statusLabel: "Built for internal use",
+    accessLabel: "Private repository",
     tags: ["Web App", "TikTok Shop", "Internal Tool"],
     visuals: [
       {
@@ -190,6 +197,8 @@ export const projects: Project[] = [
       "An internal web app that reads KOL insight screen recordings and screenshots into numbers with text recognition, then copies the Lark PM metrics straight into project tracking and reports.",
     role: "Sole Developer & Project Creator — internal tool, built end-to-end",
     cardLabel: "Internal tool · Sole developer",
+    statusLabel: "Built for internal use",
+    accessLabel: "Private repository",
     tags: ["Web App", "OCR", "Internal Tool"],
     visuals: [
       {
@@ -250,6 +259,8 @@ export const projects: Project[] = [
       "Research on personalizing online-course recommendations with truncated SVD and clustering, published at IEEE ICITISEE 2025.",
     role: "First author — research & recommendation modeling",
     cardLabel: "IEEE paper · First author",
+    statusLabel: "Published in IEEE ICITISEE 2025",
+    accessLabel: "DOI available",
     tags: ["Research", "Recommender Systems", "Clustering"],
     diagram: {
       kind: "citation",
@@ -294,6 +305,7 @@ export const projects: Project[] = [
       shortLabel: "View paper on DOI ↗",
       href: "https://doi.org/10.1109/ICITISEE68184.2025.11355135",
     },
+    datePublished: "2025",
   },
   {
     slug: "credit-risk-prediction",
@@ -302,6 +314,8 @@ export const projects: Project[] = [
       "End-to-end credit-risk model from preprocessing to evaluation, delivered as the final project of a data-science virtual internship at ID/X Partners.",
     role: "Data Science Virtual Intern — ID/X Partners",
     cardLabel: "Internship project",
+    statusLabel: "Completed internship project",
+    accessLabel: "Public repository",
     tags: ["Machine Learning", "Classification"],
     diagram: {
       kind: "workflow",

@@ -216,6 +216,22 @@ html {
   scroll-behavior: smooth;
 }
 
+@keyframes scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
 body {
   background: var(--background);
   color: var(--ink);
@@ -296,8 +312,10 @@ body {
 
   /* Scroll-driven and looping effects ignore duration, so stop them outright. */
   .timeline-progress::before,
-  .timeline-dot-current {
+  .timeline-dot-current,
+  .scroll-progress-bar {
     animation: none !important;
+    transform: scaleX(0) !important;
   }
 
   .card-spotlight:hover {

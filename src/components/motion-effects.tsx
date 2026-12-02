@@ -63,34 +63,44 @@ export function MotionEffects() {
     ) {
       return;
     }
+    const cards = [...document.querySelectorAll<HTMLElement>(".card-spotlight")];
     let frame = 0;
     let latestEvent: PointerEvent | null = null;
+    let activeCard: HTMLElement | null = null;
     const updateSpotlight = () => {
       frame = 0;
-      if (!latestEvent) return;
-      const card = (latestEvent.target as Element | null)?.closest<HTMLElement>(".card-spotlight");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${latestEvent.clientX - r.left}px`);
-      card.style.setProperty("--my", `${latestEvent.clientY - r.top}px`);
+      if (!latestEvent || !activeCard) return;
+      const r = activeCard.getBoundingClientRect();
+      activeCard.style.setProperty("--mx", `${latestEvent.clientX - r.left}px`);
+      activeCard.style.setProperty("--my", `${latestEvent.clientY - r.top}px`);
     };
     const onMove = (e: PointerEvent) => {
       latestEvent = e;
       if (!frame) frame = requestAnimationFrame(updateSpotlight);
     };
-    const onLeave = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest<HTMLElement>(".card-spotlight");
-      card?.style.removeProperty("--mx");
-      card?.style.removeProperty("--my");
+    const onEnter = (e: PointerEvent) => {
+      activeCard = e.currentTarget as HTMLElement;
     };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerleave", onLeave, { passive: true });
+    const onLeave = (e: PointerEvent) => {
+      const card = e.currentTarget as HTMLElement;
+      card.style.removeProperty("--mx");
+      card.style.removeProperty("--my");
+      if (activeCard === card) activeCard = null;
+    };
+    cards.forEach((card) => {
+      card.addEventListener("pointerenter", onEnter, { passive: true });
+      card.addEventListener("pointermove", onMove, { passive: true });
+      card.addEventListener("pointerleave", onLeave, { passive: true });
+    });
     return () => {
-      document.removeEventListener("pointermove", onMove);
-      document.removeEventListener("pointerleave", onLeave);
+      cards.forEach((card) => {
+        card.removeEventListener("pointerenter", onEnter);
+        card.removeEventListener("pointermove", onMove);
+        card.removeEventListener("pointerleave", onLeave);
+      });
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }

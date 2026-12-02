@@ -7,6 +7,8 @@ export function ScrollProgress() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (CSS.supports("animation-timeline: scroll()")) return;
+
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -36,7 +38,7 @@ export function ScrollProgress() {
     <div
       ref={barRef}
       aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
+      className="scroll-progress-bar pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-accent"
       style={{ transform: "scaleX(0)" }}
     />
   );

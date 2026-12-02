@@ -41,7 +41,7 @@ export function ProjectCard({
               width={visual.width}
               height={visual.height}
               className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
-              sizes="(min-width: 72rem) 68rem, 100vw"
+              sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
               priority={priority}
             />
           ) : null}
@@ -54,6 +54,11 @@ export function ProjectCard({
         {project.title}
       </Heading>
       <p className="mt-2 max-w-prose text-sm text-muted">{project.summary}</p>
+      <p className="mt-4 text-xs text-muted">
+        <span className="text-ink/80">{project.statusLabel}</span>
+        <span aria-hidden="true" className="px-1.5 text-accent">·</span>
+        {project.accessLabel}
+      </p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
         {project.tags.map((tag) => (
           <li
