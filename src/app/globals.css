@@ -212,10 +212,20 @@
   animation: dot-breathe 2.4s ease-in-out infinite;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--background);
   color: var(--ink);
   font-family: var(--font-sans);
+}
+
+/* Theme toggle crossfade (where the View Transitions API is available). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
 }
 
 /* Accessible, visible focus everywhere. The outline follows each element's own
@@ -228,6 +238,46 @@ body {
 ::selection {
   background: var(--color-accent-soft);
   color: var(--color-ink);
+}
+
+/*
+ * Print: a clean, self-contained copy of a case study. Site chrome is hidden,
+ * scroll-reveal content is forced visible, and decorative surfaces go flat.
+ */
+@media print {
+  body > header,
+  body > footer {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card-glow,
+  .card-spotlight {
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+
+  a {
+    color: #000 !important;
+    text-decoration: none !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  section,
+  li,
+  figure {
+    break-inside: avoid;
+  }
 }
 
 /*

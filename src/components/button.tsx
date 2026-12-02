@@ -48,8 +48,8 @@ export function Button({
         href={href}
         className={classes}
         {...(href.startsWith("http")
-          ? { target: "_blank", rel: "noreferrer" }
-          : {})}
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
       >
         {children}
       </a>

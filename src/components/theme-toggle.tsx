@@ -40,7 +40,18 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     } catch {
       // Private browsing / storage disabled — still switch for this session.
     }
-    document.documentElement.setAttribute("data-theme", next);
+    const apply = () => document.documentElement.setAttribute("data-theme", next);
+    const startViewTransition = (
+      document as Document & { startViewTransition?: (callback: () => void) => void }
+    ).startViewTransition;
+    if (
+      startViewTransition &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      startViewTransition.call(document, apply);
+    } else {
+      apply();
+    }
   };
 
   return (

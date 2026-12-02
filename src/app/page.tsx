@@ -153,7 +153,7 @@ export default function HomePage() {
           {/* Curated cards (PRD 5) — same content source as /projects; the first three are featured. */}
           <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {projects.slice(0, 3).map((project, i) => (
-              <li key={project.slug} data-reveal="" style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
+              <li key={project.slug} data-reveal-target="" suppressHydrationWarning style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}>
                 <ProjectCard project={project} headingLevel="h3" />
               </li>
             ))}
@@ -173,7 +173,7 @@ export default function HomePage() {
             {highlights.map((item, i) => (
               <div
                 key={`${item.org}-${item.period}`}
-                data-reveal=""
+                data-reveal-target="" suppressHydrationWarning
                 style={{ "--reveal-delay": `${i * 80}ms` } as CSSProperties}
                 className="rounded-2xl border border-line card-glow p-6"
               >
@@ -193,7 +193,7 @@ export default function HomePage() {
 
       <Container className="pb-8">
         <section
-          data-reveal=""
+          data-reveal-target="" suppressHydrationWarning
           aria-labelledby="contact-heading"
           className="rounded-3xl border border-line card-glow p-8 sm:p-12"
         >

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/container";
 import { Year } from "@/components/year";
 import { LogoMark } from "@/components/logo-mark";
@@ -18,6 +21,10 @@ const ELSEWHERE = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
     <footer className="mt-24 border-t border-line">
       <Container className="py-12">
@@ -44,6 +51,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
                     className="text-sm text-muted transition-colors hover:text-ink"
                   >
                     {item.label}
@@ -63,7 +71,7 @@ export function SiteFooter() {
                   <a
                     href={item.href}
                     {...(item.href.startsWith("http")
-                      ? { target: "_blank", rel: "noreferrer" }
+                      ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
                     className="text-sm text-muted transition-colors hover:text-ink"
                   >

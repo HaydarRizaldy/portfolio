@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { Button } from "@/components/button";
+
+export const metadata: Metadata = {
+  title: "Page not found — Haydar Rizaldy",
+  robots: { index: false, follow: false },
+};
 
 /** Branded fallback for unknown URLs instead of the framework default. */
 export default function NotFound() {

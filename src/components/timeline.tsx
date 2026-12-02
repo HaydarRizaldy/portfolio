@@ -21,7 +21,7 @@ export function Timeline({
     // timeline-progress: an accent line (::before) draws over the track on scroll.
     <ol className="timeline-progress relative space-y-10 border-l border-line pl-6 sm:pl-8">
       {items.map((item, index) => (
-        <li key={index} className="relative" data-reveal="">
+        <li key={index} className="relative" data-reveal-target="" suppressHydrationWarning>
           {/* Centred on the 1px line: list padding + half the line + half the
               10px dot (5.5px). Keep in step with the ol's pl-6 / sm:pl-8. */}
           <span

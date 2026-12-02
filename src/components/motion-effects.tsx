@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 
 /**
  * Site-wide motion, mounted once in the layout. Renders nothing.
- * - Fade-up on scroll: `[data-reveal]` elements that start below the fold are
+ * - Fade-up on scroll: `[data-reveal-target]` elements that start below the fold are
  *   marked pending (hidden by CSS) and revealed as they enter; scrolling back
  *   up fades them out again as they drop below the fold, ready to replay.
  *   Elements already in view at load are left alone, so there's no flash, and
@@ -20,7 +20,10 @@ export function MotionEffects() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
+    // React owns `data-reveal-target`; JS owns `data-reveal`. Keeping them
+    // separate avoids a hydration mismatch: React never renders the attribute
+    // that this effect mutates.
+    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal-target]")].filter(
       (el) => !el.dataset.reveal,
     );
     // Only what starts below the fold is hidden up front; the rest is tracked
@@ -52,15 +55,41 @@ export function MotionEffects() {
   }, [pathname]);
 
   useEffect(() => {
-    const onMove = (e: PointerEvent) => {
-      const card = (e.target as Element | null)?.closest<HTMLElement>(".card-spotlight");
+    // The spotlight is decorative: skip it on touch devices and when the
+    // visitor asked for reduced motion.
+    if (
+      window.matchMedia("(hover: none)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    let frame = 0;
+    let latestEvent: PointerEvent | null = null;
+    const updateSpotlight = () => {
+      frame = 0;
+      if (!latestEvent) return;
+      const card = (latestEvent.target as Element | null)?.closest<HTMLElement>(".card-spotlight");
       if (!card) return;
       const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      card.style.setProperty("--mx", `${latestEvent.clientX - r.left}px`);
+      card.style.setProperty("--my", `${latestEvent.clientY - r.top}px`);
+    };
+    const onMove = (e: PointerEvent) => {
+      latestEvent = e;
+      if (!frame) frame = requestAnimationFrame(updateSpotlight);
+    };
+    const onLeave = (e: PointerEvent) => {
+      const card = (e.target as Element | null)?.closest<HTMLElement>(".card-spotlight");
+      card?.style.removeProperty("--mx");
+      card?.style.removeProperty("--my");
     };
     document.addEventListener("pointermove", onMove, { passive: true });
-    return () => document.removeEventListener("pointermove", onMove);
+    document.addEventListener("pointerleave", onLeave, { passive: true });
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+    };
   }, []);
 
   return null;

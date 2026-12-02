@@ -4,12 +4,13 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
-import { Button } from "@/components/button";
+import { JsonLd } from "@/components/json-ld";
 import { VisualGallery } from "@/components/visual-gallery";
 import { ProjectDiagram } from "@/components/project-diagram";
 import { projects, type Project } from "@/content/projects";
 import { technicalNotes } from "@/content/technical-notes";
 import { TechnicalNotes } from "@/components/technical-notes";
+import { projectStructuredData } from "@/lib/structured-data";
 
 /**
  * Case-study template. Section order is fixed by PRD 6:
@@ -56,7 +57,7 @@ function Section({
 }) {
   return (
     <section
-      data-reveal=""
+      data-reveal-target="" suppressHydrationWarning
       aria-labelledby={id}
       className="border-t border-line pt-10 first:border-t-0 first:pt-0"
     >
@@ -86,6 +87,7 @@ export default async function CaseStudyPage({
 
   return (
     <main id="main" className="flex-1">
+      <JsonLd data={projectStructuredData(project)} />
       <Container className="py-16 sm:py-24">
         {/* 1. Hero */}
         <header>
@@ -250,11 +252,14 @@ export default async function CaseStudyPage({
                 <p className="mt-4 text-xs text-muted">{project.repositoryNote}</p>
               )}
               {project.link && (
-                <div className="mt-5">
-                  <Button href={project.link.href} variant="outline" size="sm">
-                    {project.link.label}
-                  </Button>
-                </div>
+                <a
+                  href={project.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 block w-full break-all rounded-lg border border-line bg-surface px-3 py-2 text-center text-xs leading-snug text-accent transition-colors hover:border-accent/50"
+                >
+                  {project.link.shortLabel ?? `${project.link.label} ↗`}
+                </a>
               )}
             </div>
           </aside>

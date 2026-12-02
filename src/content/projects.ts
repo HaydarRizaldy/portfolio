@@ -35,7 +35,7 @@ export type Project = {
   contribution: string;
   authors?: string;
   tech: string[];
-  link?: { label: string; href: string };
+  link?: { label: string; href: string; shortLabel?: string };
   repositoryNote?: string;
 };
 
@@ -291,6 +291,7 @@ export const projects: Project[] = [
     tech: ["Data Science", "Recommender Systems", "Clustering", "Collaborative Filtering"],
     link: {
       label: "DOI 10.1109/ICITISEE68184.2025.11355135",
+      shortLabel: "View paper on DOI ↗",
       href: "https://doi.org/10.1109/ICITISEE68184.2025.11355135",
     },
   },

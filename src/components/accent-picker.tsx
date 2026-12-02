@@ -54,6 +54,8 @@ export function AccentPicker() {
   const [open, setOpen] = useState(false);
   const hue = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const rootRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const sliderRef = useRef<HTMLInputElement>(null);
 
   const paint = (colors: AccentColors) => {
     const root = document.documentElement;
@@ -76,10 +78,19 @@ export function AccentPicker() {
     }
   }, []);
 
+  // Move keyboard focus into the popover when it opens.
+  useEffect(() => {
+    if (open) sliderRef.current?.focus();
+  }, [open]);
+
   useEffect(() => {
     if (!open) return;
+    const close = () => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") close();
     };
     const onPointerDown = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
@@ -115,10 +126,12 @@ export function AccentPicker() {
   return (
     <div ref={rootRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((wasOpen) => !wasOpen)}
         aria-label="Change accent colour"
         aria-expanded={open}
+        aria-controls="accent-picker-popover"
         className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:border-ink/40"
       >
         <span
@@ -129,9 +142,15 @@ export function AccentPicker() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-12 z-50 w-64 rounded-lg border border-line bg-surface p-4 shadow-xl">
+        <div
+          id="accent-picker-popover"
+          role="dialog"
+          aria-label="Accent colour"
+          className="absolute right-0 top-12 z-50 w-64 rounded-lg border border-line bg-surface p-4 shadow-xl"
+        >
           <p className="text-xs font-semibold text-muted">Accent colour</p>
           <input
+            ref={sliderRef}
             type="range"
             min={0}
             max={360}
@@ -149,8 +168,10 @@ export function AccentPicker() {
                 onClick={() => apply(preset.hue)}
                 aria-label={`${preset.label} accent`}
                 aria-pressed={hue === preset.hue}
-                className={`size-6 rounded-full border transition-transform hover:scale-110 ${
-                  hue === preset.hue ? "border-ink" : "border-line"
+                className={`size-6 rounded-full border transition-[transform,box-shadow] hover:scale-110 active:scale-90 ${
+                  hue === preset.hue
+                    ? "border-ink ring-2 ring-accent/30 ring-offset-2 ring-offset-surface"
+                    : "border-line"
                 }`}
                 style={{ backgroundColor: preset.color }}
               />

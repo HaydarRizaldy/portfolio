@@ -4,7 +4,10 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MotionEffects } from "@/components/motion-effects";
+import { ScrollProgress } from "@/components/scroll-progress";
 import { siteUrl } from "@/lib/site";
+import { JsonLd } from "@/components/json-ld";
+import { siteStructuredData } from "@/lib/structured-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -71,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-background text-ink font-sans">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <JsonLd data={siteStructuredData} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-background"
@@ -78,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
+        <ScrollProgress />
         {children}
         <SiteFooter />
         <MotionEffects />

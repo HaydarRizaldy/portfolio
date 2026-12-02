@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AccentPicker } from "@/components/accent-picker";
@@ -26,13 +26,17 @@ export function SiteHeader() {
   // The menu is tied to the route it was opened on. Navigating changes the
   // route, so the menu closes by derivation — no effect needed.
   const [menuRoute, setMenuRoute] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const open = menuRoute !== null && menuRoute === pathname;
 
   // Close on Escape for keyboard accessibility.
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuRoute(null);
+      if (event.key === "Escape") {
+        setMenuRoute(null);
+        menuButtonRef.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -83,6 +87,7 @@ export function SiteHeader() {
           <ThemeToggle />
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={toggle}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-ink sm:hidden"
@@ -114,6 +119,7 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setMenuRoute(null)}
                 aria-current={isActive(pathname, item.href) ? "page" : undefined}
                 className={`border-b border-line/60 py-3 text-base last:border-b-0 ${
                   isActive(pathname, item.href) ? "text-ink" : "text-muted"
@@ -124,6 +130,7 @@ export function SiteHeader() {
             ))}
             <a
               href={`mailto:${profile.email}`}
+              onClick={() => setMenuRoute(null)}
               className="py-3 text-base text-accent"
             >
               Email me
