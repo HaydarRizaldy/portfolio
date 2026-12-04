@@ -16,10 +16,10 @@ export function CredentialBadge({
       href={href}
       target="_blank"
       rel="noreferrer"
-      className="group inline-flex max-w-full items-center gap-3 rounded-full border border-line bg-surface px-4 py-2 text-sm text-ink transition-colors hover:border-accent/50"
+      className="group inline-flex max-w-full items-center gap-3 rounded-2xl border sm:rounded-full border-line bg-surface px-4 py-2 text-sm text-ink transition-colors hover:border-accent/50"
     >
       <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-accent" />
-      <span className="truncate">{label}</span>
+      <span className="min-w-0">{label}</span>
       <span
         aria-hidden="true"
         className="shrink-0 text-accent transition-transform duration-150 group-hover:translate-x-0.5"

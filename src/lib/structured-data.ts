@@ -25,6 +25,12 @@ export const siteStructuredData = {
   ],
 };
 
+/** Author names from "A, B, C — Affiliation". Falls back to the owner alone. */
+function paperAuthors(project: Project): string[] {
+  const names = project.authors?.split(" — ")[0].split(",").map((n) => n.trim()).filter(Boolean);
+  return names?.length ? names : [profile.name];
+}
+
 export function projectStructuredData(project: Project) {
   const url = `${siteUrl}/projects/${project.slug}`;
   const isPaper = project.slug === "course-recommender";
@@ -37,11 +43,12 @@ export function projectStructuredData(project: Project) {
         name: project.title,
         description: project.summary,
         url,
-        author: {
-          "@type": "Person",
-          "@id": `${siteUrl}/#person`,
-          name: profile.name,
-        },
+        // Every author from the citation (projects.ts `authors`), the owner first.
+        author: paperAuthors(project).map((name, i) =>
+          i === 0
+            ? { "@type": "Person", "@id": `${siteUrl}/#person`, name: profile.name }
+            : { "@type": "Person", name },
+        ),
         sameAs: project.link?.href,
         keywords: [...project.tags, ...project.tech],
         ...(project.datePublished ? { datePublished: project.datePublished } : {}),

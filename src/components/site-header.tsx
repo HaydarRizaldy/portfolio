@@ -53,12 +53,14 @@ export function SiteHeader() {
           aria-label="Haydar Rizaldy — home"
         >
           <LogoMark className="h-6" />
-          <span>
+          {/* One line always; under 360px only the mark shows (the link's
+              aria-label still names it). */}
+          <span className="whitespace-nowrap max-[399px]:text-lg max-[359px]:sr-only">
             Haydar Rizaldy<span className="text-accent">.</span>
           </span>
         </Link>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <nav className="hidden items-center sm:flex" aria-label="Primary">
             {NAV.map((item) => {
               const active = isActive(pathname, item.href);

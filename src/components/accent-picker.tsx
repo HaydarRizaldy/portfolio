@@ -67,9 +67,10 @@ export function AccentPicker() {
 
   // Restore after hydration with the same values the pre-paint script applied.
   useEffect(() => {
-    const saved = localStorage.getItem("accent-colors");
-    if (!saved) return;
     try {
+      // Storage can throw (blocked cookies, some private modes): keep the teal.
+      const saved = localStorage.getItem("accent-colors");
+      if (!saved) return;
       const colors = JSON.parse(saved) as AccentColors;
       if (Number.isFinite(colors.hue)) setHue(colors.hue);
       paint(colors);
@@ -119,7 +120,11 @@ export function AccentPicker() {
     ["--accent-light", "--accent-dark", "--accent-soft-light", "--accent-soft-dark"].forEach((key) =>
       root.style.removeProperty(key),
     );
-    localStorage.removeItem("accent-colors");
+    try {
+      localStorage.removeItem("accent-colors");
+    } catch {
+      // Storage disabled — nothing saved to clear.
+    }
     setHue(DEFAULT_HUE);
   };
 
@@ -146,7 +151,8 @@ export function AccentPicker() {
           id="accent-picker-popover"
           role="dialog"
           aria-label="Accent colour"
-          className="absolute right-0 top-12 z-50 w-64 rounded-lg border border-line bg-surface p-4 shadow-xl"
+          // Phones: pinned under the header, full width, so it never runs off-screen.
+          className="fixed inset-x-4 top-[4.5rem] z-50 rounded-lg border border-line bg-surface p-4 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-12 sm:w-64"
         >
           <p className="text-xs font-semibold text-muted">Accent colour</p>
           <input
@@ -165,7 +171,9 @@ export function AccentPicker() {
               <button
                 key={preset.label}
                 type="button"
-                onClick={() => apply(preset.hue)}
+                // The teal swatch restores the original palette exactly, not
+                // a computed approximation of it.
+                onClick={() => (preset.hue === DEFAULT_HUE ? reset() : apply(preset.hue))}
                 aria-label={`${preset.label} accent`}
                 aria-pressed={hue === preset.hue}
                 className={`size-6 rounded-full border transition-[transform,box-shadow] hover:scale-110 active:scale-90 ${

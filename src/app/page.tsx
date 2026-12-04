@@ -85,7 +85,7 @@ export default function HomePage() {
       </Container>
 
       <Container className="pt-12 pb-20 sm:pt-16 sm:pb-24">
-        <section className="grid items-end gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <section className="grid items-end gap-12 *:min-w-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div>
             <h1 className="max-w-3xl font-display text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {/* Words rise in one by one; the spaces stay real text for copy/paste. */}
