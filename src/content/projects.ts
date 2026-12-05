@@ -311,19 +311,20 @@ export const projects: Project[] = [
     slug: "credit-risk-prediction",
     title: "Credit Risk Prediction",
     summary:
-      "End-to-end credit-risk model from preprocessing to evaluation, delivered as the final project of a data-science virtual internship at ID/X Partners.",
+      "A WoE/IV logistic-regression credit-risk model on 466k loan records — 94.2% accuracy and 0.91 AUC on the held-out test set — built as the final project of a data-science virtual internship at ID/X Partners.",
     role: "Data Science Virtual Intern — ID/X Partners",
     cardLabel: "Internship project",
     statusLabel: "Completed internship project",
     accessLabel: "Public repository",
-    tags: ["Machine Learning", "Classification"],
+    tags: ["Machine Learning", "Credit Scoring", "Classification"],
     diagram: {
       kind: "workflow",
       steps: [
         "Loan applications",
         "Preprocessing",
         "Feature engineering",
-        "Model development & evaluation",
+        "WoE/IV logistic regression",
+        "Held-out test evaluation",
       ],
       caption:
         "Workflow diagram — the stages described in this case study, not a product screenshot.",
@@ -331,33 +332,41 @@ export const projects: Project[] = [
     challenge:
       "Lenders need to judge application risk on the full picture of behavior and capacity — income, credit history, and loan purpose — which manual screening handles slowly and inconsistently.",
     solution:
-      "A supervised classification workflow on company-provided loan data covering both accepted and rejected applications: structured preprocessing and feature engineering feeding a model that predicts application risk, evaluated end-to-end from raw data to performance measurement.",
+      "A supervised classification workflow on 466k company-provided loan records covering both accepted and rejected applications: preprocessing, Weight of Evidence (WoE) binning with Information Value (IV) feature selection, and a logistic-regression model that predicts application risk, evaluated on a held-out test set.",
     capabilities: [
       {
         title: "Data preprocessing",
         detail: "Cleaning and preparing raw loan-application data for modeling.",
       },
       {
-        title: "Feature engineering",
-        detail: "Derived predictive features from applicant and loan attributes.",
+        title: "WoE/IV feature engineering",
+        detail: "Weight of Evidence binning of applicant and loan attributes, with Information Value used to keep the predictive features.",
       },
       {
-        title: "Model development",
-        detail: "Machine learning classification to separate risk levels.",
+        title: "Logistic-regression model",
+        detail: "An interpretable classifier separating good and bad loans, the standard shape of a credit scorecard.",
       },
       {
-        title: "End-to-end delivery",
-        detail: "Complete workflow from data preparation to model evaluation.",
+        title: "Held-out evaluation",
+        detail: "Accuracy and AUC measured on a test set kept out of training.",
       },
+    ],
+    stats: [
+      { value: "94.2%", label: "accuracy", note: "Held-out test set" },
+      { value: "0.91", label: "AUC", note: "Held-out test set" },
     ],
     impact: [
       {
-        text: "Delivered as the internship's final project, demonstrating the full data-science lifecycle on real lending data.",
+        text: "Achieved 94.2% accuracy and 0.91 AUC on the held-out test set, from a model trained on 466k loan records.",
+        caveat: "Internship project on company-provided data — not a production deployment.",
+      },
+      {
+        text: "Delivered as the internship's final project, covering the full data-science lifecycle on real lending data.",
       },
     ],
     contribution:
-      "Independently developed the end-to-end solution during the internship — no published benchmark metrics exist, and none are claimed here.",
-    tech: ["Python", "pandas", "scikit-learn", "Machine Learning", "Classification", "Feature Engineering"],
+      "Independently developed the end-to-end solution during the internship: data preparation, WoE/IV feature engineering, the logistic-regression model, and its evaluation.",
+    tech: ["Python", "pandas", "scikit-learn", "Logistic Regression", "WoE/IV", "Classification"],
     link: {
       label: "View repository on GitHub",
       href: "https://github.com/HaydarRizaldy/Credit-Risk-Prediction-and-Analysis",

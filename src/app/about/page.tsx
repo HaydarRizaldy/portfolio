@@ -81,8 +81,11 @@ export default function AboutPage() {
                 {education.telkom.school}
               </p>
               <p className="mt-1 text-sm text-ink/85">{education.telkom.degree}</p>
+              {education.telkom.detail && (
+                <p className="mt-1 text-sm text-muted">{education.telkom.detail}</p>
+              )}
               <p className="mt-2 text-xs uppercase tracking-[0.18em] text-muted">
-                {education.telkom.period}
+                {education.telkom.period} · GPA {education.telkom.gpa}
               </p>
             </div>
             <div className="rounded-2xl border border-line card-glow p-6">
@@ -90,8 +93,11 @@ export default function AboutPage() {
                 {education.mmu.school}
               </p>
               <p className="mt-1 text-sm text-ink/85">{education.mmu.degree}</p>
+              {education.mmu.detail && (
+                <p className="mt-1 text-sm text-muted">{education.mmu.detail}</p>
+              )}
               <p className="mt-2 text-xs uppercase tracking-[0.18em] text-muted">
-                {education.mmu.period}
+                {education.mmu.period} · GPA {education.mmu.gpa}
               </p>
             </div>
           </div>
