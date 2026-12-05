@@ -79,7 +79,7 @@ All copy lives in `src/content/`. Most text updates only touch these files.
 | 1 | `unified-scraper` | Unified Social Media Scraper | Internal tool · sole developer · private repo | 3 screenshots (run, history, admin) |
 | 2 | `yellow-cart-preview` | Yellow Cart Preview | Internal tool · sole developer · private repo | 3 screenshots (list, details, comments) |
 | 3 | `insight-capture` | Insight Capture | Internal tool · sole developer · private repo | 2 screenshots (list, results) |
-| 4 | `course-recommender` | Personalized Online Course Recommender | IEEE ICITISEE 2025 paper · first author | Citation card + DOI link |
+| 4 | `course-recommender` | Personalized Online Course Recommender | IEEE ICITISEE 2025 paper · first author | IEEE Xplore page screenshot (cropped) + DOI link |
 | 5 | `credit-risk-prediction` | Credit Risk Prediction | ID/X Partners internship · public repo | Workflow diagram + GitHub link |
 
 Excluded on purpose (for now): mal-covers, AnyCross automation, internal tools homepage.

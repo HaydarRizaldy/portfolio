@@ -262,12 +262,15 @@ export const projects: Project[] = [
     statusLabel: "Published in IEEE ICITISEE 2025",
     accessLabel: "DOI available",
     tags: ["Research", "Recommender Systems", "Clustering"],
-    diagram: {
-      kind: "citation",
-      subtitle: "IEEE ICITISEE 2025 · pp. 181–186",
-      caption:
-        "Citation card — publication details and DOI, not a product screenshot.",
-    },
+    visuals: [
+      {
+        src: "/images/course-recommender-ieee.webp",
+        alt: "The paper's IEEE Xplore page: title, the four authors, the abstract, and publication details — published in the 2025 9th ICITISEE, conference held 15–16 December 2025, DOI 10.1109/ICITISEE68184.2025.11355135.",
+        width: 1600,
+        height: 1423,
+        caption: "The paper on IEEE Xplore — title, authors, abstract, and publication details (cropped from the public abstract page).",
+      },
+    ],
     challenge:
       "Online course platforms treat every learner the same; coarse popularity-based suggestions miss individual skill needs, so capable learners plateau and material about the right topic never reaches them.",
     solution:
