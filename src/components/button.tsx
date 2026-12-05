@@ -23,7 +23,8 @@ function isExternal(href: string) {
   return (
     href.startsWith("mailto:") ||
     href.startsWith("http://") ||
-    href.startsWith("https://")
+    href.startsWith("https://") ||
+    href.endsWith(".pdf") // static file: a plain link, not client-side navigation
   );
 }
 
@@ -32,22 +33,33 @@ export function Button({
   variant = "primary",
   size = "md",
   className = "",
+  download,
   children,
 }: {
   href: string;
   variant?: Variant;
   size?: Size;
   className?: string;
+  /** Static file to save rather than a page to open; the value is the saved file name. */
+  download?: string;
   children: ReactNode;
 }) {
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`;
+
+  if (download) {
+    return (
+      <a href={href} download={download} className={classes}>
+        {children}
+      </a>
+    );
+  }
 
   if (isExternal(href)) {
     return (
       <a
         href={href}
         className={classes}
-        {...(href.startsWith("http")
+        {...(href.startsWith("http") || href.endsWith(".pdf")
         ? { target: "_blank", rel: "noopener noreferrer" }
         : {})}
       >

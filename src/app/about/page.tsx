@@ -148,8 +148,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* PRD 4 (CV): downloadable PDF is deferred until the CV is updated
-            and approved — swap the email button for the download then. */}
         <section
           className="mt-20 rounded-2xl border border-line card-glow p-8"
           aria-labelledby="cv-heading"
@@ -158,12 +156,14 @@ export default function AboutPage() {
             Want the full CV?
           </h2>
           <p className="mt-2 max-w-prose text-sm text-muted">
-            I&apos;ll send the latest version with full project detail — just
-            ask by email. LinkedIn has the complete history in the meantime.
+            A one-page PDF with every role, project, and certification.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Button href={`mailto:${profile.email}`} variant="primary" size="sm">
-              Request CV by email
+            <Button href={profile.cv.href} download={profile.cv.fileName} variant="primary" size="sm">
+              Download CV (PDF)
+            </Button>
+            <Button href={profile.cv.href} variant="outline" size="sm">
+              View in browser
             </Button>
             <Button href={profile.linkedin} variant="outline" size="sm">
               View LinkedIn

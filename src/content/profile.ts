@@ -49,4 +49,6 @@ export const profile = {
   email: "haydarrizaldyputera@gmail.com",
   linkedin: "https://www.linkedin.com/in/haydar-rizaldy/",
   github: "https://github.com/HaydarRizaldy",
+  // Exported from the owner's Canva CV ("Resume CV - … (Updated)"), Dec 2026.
+  cv: { href: "/cv/Haydar-Rizaldy-CV.pdf", fileName: "Haydar-Rizaldy-CV.pdf" },
 } as const;

@@ -39,7 +39,7 @@ Environment: `NEXT_PUBLIC_SITE_URL` (optional) overrides the canonical URL (defa
 | Route | File | Content |
 |---|---|---|
 | `/` | `src/app/page.tsx` | Terminal greeting + typewriter → hero (headline "Make the data work.", intro, letterhead, availability, buttons, publication badge) with **Toolkit** logo panel → **Selected work** (first 3 projects) → **Where I've worked** (first 3 experience entries) → Contact card |
-| `/about` | `src/app/about/page.tsx` | Page header "Experience & Education" → experience timeline → education → skills & certifications → "Want the full CV?" (email request; PDF download pending) |
+| `/about` | `src/app/about/page.tsx` | Page header "Experience & Education" → experience timeline → education → skills & certifications → "Want the full CV?" (Download CV / View in browser / LinkedIn) |
 | `/projects` | `src/app/projects/page.tsx` | Page header "Projects & Case Studies" → all projects as equal-size cards (1 / 2 / 3 columns) |
 | `/projects/[slug]` | `src/app/projects/[slug]/page.tsx` | Case study: hero → screenshots carousel or diagram → Challenge → Solution → How it works (internal tools) → Key capabilities → Impact (stats + caveats) → My contribution → Technical details |
 | 404 | `src/app/not-found.tsx` | Custom not-found page |
@@ -171,7 +171,7 @@ Excluded on purpose (for now): mal-covers, AnyCross automation, internal tools h
 
 ## 9. Open items / ideas
 
-- [ ] **CV PDF** — About page still says "Request CV by email"; swap in a download once the updated CV is approved.
+- [x] **CV PDF** — `public/cv/Haydar-Rizaldy-CV.pdf`, exported from Canva; linked from the About page via `profile.cv`. To update: export the Canva CV as PDF and overwrite that file.
 - [ ] Confirm exact ALVA Data Analyst → Data Engineer transition date.
 - [ ] Button style decision (pending).
 - [ ] Possible future projects: mal-covers, AnyCross automation, internal tools homepage (excluded for now; internal ones would need blurred screenshots).
