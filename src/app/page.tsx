@@ -85,67 +85,72 @@ export default function HomePage() {
       </Container>
 
       <Container className="pt-12 pb-20 sm:pt-16 sm:pb-24">
-        {/* Sidebar wrap: the toolkit sits beside the intro while both fit (intro
-            ≥ 26rem, toolkit ~20rem) and drops below only when it gets too tight,
-            whatever the breakpoint. The intro takes all spare width (grow 999);
-            once wrapped, the toolkit stretches to full width. */}
-        <section className="flex flex-wrap items-end gap-x-10 gap-y-12 *:min-w-0">
-          <div className="grow-[999] basis-[26rem]">
-            <h1 className="max-w-3xl font-display text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-              {/* Words rise in one by one; the spaces stay real text for copy/paste. */}
-              {profile.headline.split(" ").map((word, i) => (
-                <span key={i}>
-                  {i > 0 && " "}
-                  <span className="rise-in inline-block" style={{ "--i": i } as CSSProperties}>
-                    {word}
-                  </span>
+        <section>
+          <h1 className="max-w-3xl font-display text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            {/* Words rise in one by one; the spaces stay real text for copy/paste. */}
+            {profile.headline.split(" ").map((word, i) => (
+              <span key={i}>
+                {i > 0 && " "}
+                <span className="rise-in inline-block" style={{ "--i": i } as CSSProperties}>
+                  {word}
                 </span>
-              ))}
-            </h1>
-            <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">
-              {profile.intro}
-            </p>
-            {/* Each item carries its own leading dot; the -ml shifts the first dot
-                of every line outside the box, where overflow-hidden clips it, so
-                separators only ever appear between items on the same line. */}
-            <p className="mt-5 max-w-xl overflow-hidden text-sm">
-              <span className="-ml-5 flex flex-wrap gap-y-1 *:relative *:pl-5 *:before:absolute *:before:left-2 *:before:text-accent *:before:content-['·']">
-                <span className="text-ink">{profile.letterhead[0]}</span>
-                <span className="text-muted">{profile.letterhead[1]}</span>
-                <span className="text-accent">{profile.availability}</span>
               </span>
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/projects" variant="primary">
-                View projects
-              </Button>
-              <Button href={`mailto:${profile.email}`} variant="outline">
-                Get in touch
-              </Button>
-            </div>
-            {publication?.link && (
-              <div className="mt-5">
-                <CredentialBadge
-                  label={profile.publicationBadge}
-                  href={publication.link.href}
-                />
+            ))}
+          </h1>
+          {/* Sidebar wrap: the toolkit sits beside the intro while both fit
+              (intro ≥ 26rem, toolkit ~20rem) and drops below only when it gets
+              too tight, whatever the breakpoint. The headline sits above the
+              row, so the toolkit's top lines up with the intro paragraph and it
+              stretches to the bottom of the badge; once wrapped, it takes the
+              full width at its natural height. */}
+          <div className="mt-6 flex flex-wrap items-stretch gap-x-10 gap-y-12 *:min-w-0">
+            <div className="grow-[999] basis-[26rem]">
+              <p className="max-w-xl text-base text-muted sm:text-lg">
+                {profile.intro}
+              </p>
+              {/* Each item carries its own leading dot; the -ml shifts the first dot
+                  of every line outside the box, where overflow-hidden clips it, so
+                  separators only ever appear between items on the same line. */}
+              <p className="mt-5 max-w-xl overflow-hidden text-sm">
+                <span className="-ml-5 flex flex-wrap gap-y-1 *:relative *:pl-5 *:before:absolute *:before:left-2 *:before:text-accent *:before:content-['·']">
+                  <span className="text-ink">{profile.letterhead[0]}</span>
+                  <span className="text-muted">{profile.letterhead[1]}</span>
+                  <span className="text-accent">{profile.availability}</span>
+                </span>
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Button href="/projects" variant="primary">
+                  View projects
+                </Button>
+                <Button href={`mailto:${profile.email}`} variant="outline">
+                  Get in touch
+                </Button>
               </div>
-            )}
-          </div>
+              {publication?.link && (
+                <div className="mt-5">
+                  <CredentialBadge
+                    label={profile.publicationBadge}
+                    href={publication.link.href}
+                  />
+                </div>
+              )}
+            </div>
 
-          <aside
-            aria-label="Toolkit"
-            className="grow basis-[20rem] rounded-2xl border border-line card-glow p-6"
-          >
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
-              Toolkit
-            </p>
-            <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-4">
-              {profile.toolkit.map((name, i) => (
-                <ToolLogo key={name} name={name} index={i} />
-              ))}
-            </ul>
-          </aside>
+            <aside
+              aria-label="Toolkit"
+              className="flex grow basis-[20rem] flex-col rounded-2xl border border-line card-glow p-6"
+            >
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
+                Toolkit
+              </p>
+              {/* Rows spread out to fill the stretched card. */}
+              <ul className="mt-5 grid flex-1 grid-cols-4 content-between gap-3">
+                {profile.toolkit.map((name, i) => (
+                  <ToolLogo key={name} name={name} index={i} />
+                ))}
+              </ul>
+            </aside>
+          </div>
         </section>
       </Container>
 

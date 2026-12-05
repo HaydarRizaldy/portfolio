@@ -37,14 +37,15 @@ export const profile = {
   ],
   // Hero "Toolkit" panel — only tools the owner's work shows being used:
   // projects.ts tech lists, the Unified Scraper README (PostgreSQL migrations
-  // and tests, GitHub Actions CI), and the public Credit Risk notebook (pandas,
-  // scikit-learn). Every entry has an official logo in tool-logo.tsx.
-  // Ordered: languages & database, data, platforms, automation & APIs.
+  // and tests, GitHub Actions CI), the public Credit Risk notebook (pandas,
+  // scikit-learn), and the CV's skills (R, Tableau, Git, Streamlit). Every
+  // entry has an official logo in tool-logo.tsx.
+  // Ordered: languages & database, data & BI, platforms, automation & APIs.
   toolkit: [
-    "Python", "PostgreSQL", "JavaScript",
-    "pandas", "scikit-learn", "OpenCV",
-    "Supabase", "Vercel", "Docker",
-    "GitHub Actions", "Google Apps Script", "RapidAPI",
+    "Python", "R", "PostgreSQL", "JavaScript",
+    "pandas", "scikit-learn", "OpenCV", "Tableau",
+    "Streamlit", "Supabase", "Vercel", "Docker",
+    "Git", "GitHub Actions", "Google Apps Script", "RapidAPI",
   ],
   email: "haydarrizaldyputera@gmail.com",
   linkedin: "https://www.linkedin.com/in/haydar-rizaldy/",
