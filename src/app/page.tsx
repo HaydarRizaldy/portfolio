@@ -85,8 +85,12 @@ export default function HomePage() {
       </Container>
 
       <Container className="pt-12 pb-20 sm:pt-16 sm:pb-24">
-        <section className="grid items-end gap-12 *:min-w-0 lg:grid-cols-[minmax(0,1fr)_20rem]">
-          <div>
+        {/* Sidebar wrap: the toolkit sits beside the intro while both fit (intro
+            ≥ 26rem, toolkit ~20rem) and drops below only when it gets too tight,
+            whatever the breakpoint. The intro takes all spare width (grow 999);
+            once wrapped, the toolkit stretches to full width. */}
+        <section className="flex flex-wrap items-end gap-x-10 gap-y-12 *:min-w-0">
+          <div className="grow-[999] basis-[26rem]">
             <h1 className="max-w-3xl font-display text-4xl leading-[1.1] tracking-tight text-ink sm:text-5xl lg:text-6xl">
               {/* Words rise in one by one; the spaces stay real text for copy/paste. */}
               {profile.headline.split(" ").map((word, i) => (
@@ -101,12 +105,15 @@ export default function HomePage() {
             <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">
               {profile.intro}
             </p>
-            <p className="mt-5 flex max-w-xl flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-              <span className="text-ink">{profile.letterhead[0]}</span>
-              <span aria-hidden="true" className="text-accent">·</span>
-              <span className="text-muted">{profile.letterhead[1]}</span>
-              <span aria-hidden="true" className="text-accent max-sm:hidden">·</span>
-              <span className="text-accent">{profile.availability}</span>
+            {/* Each item carries its own leading dot; the -ml shifts the first dot
+                of every line outside the box, where overflow-hidden clips it, so
+                separators only ever appear between items on the same line. */}
+            <p className="mt-5 max-w-xl overflow-hidden text-sm">
+              <span className="-ml-5 flex flex-wrap gap-y-1 *:relative *:pl-5 *:before:absolute *:before:left-2 *:before:text-accent *:before:content-['·']">
+                <span className="text-ink">{profile.letterhead[0]}</span>
+                <span className="text-muted">{profile.letterhead[1]}</span>
+                <span className="text-accent">{profile.availability}</span>
+              </span>
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/projects" variant="primary">
@@ -128,7 +135,7 @@ export default function HomePage() {
 
           <aside
             aria-label="Toolkit"
-            className="rounded-2xl border border-line card-glow p-6"
+            className="grow basis-[20rem] rounded-2xl border border-line card-glow p-6"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted">
               Toolkit
