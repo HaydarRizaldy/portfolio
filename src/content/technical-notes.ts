@@ -76,7 +76,7 @@ export const technicalNotes: Record<string, TechnicalNote> = {
       {
         title: "Pick stable frames and read the text",
         detail:
-          "A Python reader selects stable frames from each recording, runs OpenCV and RapidOCR text recognition, and pairs labels with numbers in English and Indonesian. No AI service or API key is involved.",
+          "A Python reader selects stable frames from each recording, runs OpenCV and RapidOCR text recognition, and pairs labels with numbers in English and Indonesian. A second reader takes half the screenshots at the same time, and the row shows progress (Reading 8 of 20). No AI service or API key is involved.",
       },
       {
         title: "Split one recording into posts",
@@ -86,7 +86,7 @@ export const technicalNotes: Record<string, TechnicalNote> = {
       {
         title: "Copy-ready and checkable",
         detail:
-          "The six Lark PM metrics come first, with every other number on demand, low-confidence flags, a per-item process log, and Excel/CSV and proof-screenshot downloads.",
+          "The six Lark PM metrics come first, with every other number on demand. Numbers that don't fit the others get a check mark with the reason, finished rows can be read again, and there's a per-item process log plus Excel/CSV and proof-screenshot downloads.",
       },
       {
         title: "Private storage and shared sign-in",

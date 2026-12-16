@@ -94,7 +94,7 @@ export const projects: Project[] = [
       {
         title: "Packaged results & history",
         detail:
-          "One ZIP per run with a comments workbook and position-named thumbnails, plus a searchable History of every run with re-download for 30 days.",
+          "One ZIP per run with a comments workbook and position-named thumbnails (sized so a 100-cover run fits the 50 MB result limit), plus a searchable History of every run with re-download for 30 days.",
       },
       {
         title: "Admin page & team sign-in",
@@ -219,22 +219,22 @@ export const projects: Project[] = [
     challenge:
       "KOL campaign reporting depends on insight screens that creators send as screen recordings and screenshots — Instagram Stories, Reels, and TikTok, in English or Indonesian. Every reach, impression, like, comment, save, and share had to be read off those screens and typed into Lark PM and decks by hand.",
     solution:
-      "A signed-in internal web app: add Lark or Google Drive links (single files, folders, or Drive searches) or drop and paste files, and each item is read in turn. A Python reader picks stable frames from each recording, runs text recognition, pairs every label with its number, and splits a recording that moves between several stories into one result per post. Results show each number beside the screenshot it came from, ready to copy in a layout that pastes cleanly into Lark PM, docs, and slides.",
+      "A signed-in internal web app: add Lark or Google Drive links (single files, folders, or Drive searches) or drop and paste files, and each item is read in turn. A Python reader picks stable frames from each recording, runs text recognition, pairs every label with its number, and splits a recording that moves between several stories into one result per post; two readers share each recording's screenshots, and each row shows its progress. Results show each number beside the screenshot it came from, ready to copy in a layout that pastes cleanly into Lark PM, docs, and slides.",
     capabilities: [
       {
         title: "Recordings & screenshots to numbers",
         detail:
-          "Frame selection, OpenCV and RapidOCR text recognition, and label–number pairing in English and Indonesian; no AI service or API key involved.",
+          "Frame selection, OpenCV and RapidOCR text recognition, and label–number pairing in English and Indonesian, covering Instagram insights and TikTok Studio in full (viewer types, traffic sources, locations, play time); no AI service or API key involved.",
       },
       {
         title: "Lark & Google Drive sources",
         detail:
-          "File, folder, and Drive search links, plus drag, drop, and paste; Lark files open with each person's own access, and Drive through a dedicated script.",
+          "File, folder, and Drive search links, plus drag, drop, and paste; Lark files open with each person's own access, and Drive files download straight from the Drive API with a read-only key.",
       },
       {
         title: "Checkable, copy-ready results",
         detail:
-          "The six Lark PM metrics first, every other number on demand, low-confidence flags, a per-item process log, and Excel/CSV and proof-screenshot downloads.",
+          "The six Lark PM metrics first, every other number on demand, and a check mark with the reason on numbers that don't fit the others (shares not making 100%, likes above views, two different reads); a per-item process log, a Read again button, and Excel/CSV and proof-screenshot downloads.",
       },
       {
         title: "Saved lists, team sign-in & hardening",
@@ -245,6 +245,10 @@ export const projects: Project[] = [
     impact: [
       {
         text: "Replaces reading insight screens and retyping each metric with a paste-ready copy, with every number traceable to the screenshot it came from.",
+      },
+      {
+        text: "Two rounds of reader optimisation made reading about 2× and then 2.5–3.5× faster, with known-good reads of seven sample recordings kept as tests so speed-ups don't change the numbers.",
+        caveat: "Measured on the project's sample recordings — not a formal benchmark.",
       },
     ],
     contribution:
