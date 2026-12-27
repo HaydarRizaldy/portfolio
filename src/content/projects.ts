@@ -257,6 +257,88 @@ export const projects: Project[] = [
     repositoryNote: "Internal company application. The repository is private — source code, credentials, and client data are not published.",
   },
   {
+    slug: "rate-lens",
+    title: "RateLens",
+    summary:
+      "A free, browser-only tool that checks whether a KOL's quoted rate is fair for the views they're likely to get, and drafts the counteroffer when it isn't.",
+    role: "Project Creator — personal project",
+    cardLabel: "Personal project · Live demo",
+    statusLabel: "Live",
+    accessLabel: "Public repository",
+    tags: ["Web App", "Pricing", "Data Validation"],
+    visuals: [
+      {
+        src: "/images/rate-lens.webp",
+        alt: "RateLens single check on a synthetic creator: the quote form on the left; on the right an Overpriced verdict at 10 times the suggested rate, a note that the estimate uses posts not marked as sponsored, tiles for the quoted rate, suggested rate and expected views, and the three lenses.",
+        width: 1600,
+        height: 1263,
+        caption: "A single check on the live demo. The creator, posts, and rates are synthetic.",
+      },
+      {
+        src: "/images/rate-lens-shortlist.webp",
+        alt: "RateLens shortlist: ten synthetic creators ranked by value score, each with a quoted rate, Lens 1 and Lens 2 verdicts, data quality, expected views, CPM, and suggested rate, plus an Export CSV button.",
+        width: 1510,
+        height: 994,
+        caption: "The shortlist: ten synthetic creators ranked by value for money.",
+      },
+      {
+        src: "/images/rate-lens-calibration.webp",
+        alt: "RateLens calibration check: per platform, how many creators' newest posts landed inside the predicted view range and the median error, with small samples marked too few to read and a note that synthetic numbers say nothing about real accuracy.",
+        width: 1510,
+        height: 718,
+        caption: "The calibration check, labelled as a code check because the demo data is synthetic.",
+      },
+    ],
+    challenge:
+      "Brands and agencies have to accept, negotiate, or pass on KOL quotes, often on gut feel or a single average-views number that hides how much a creator's reach varies. That number doesn't say what each view would cost, or how sure anyone can be about it.",
+    solution:
+      "A static web app that reads a range of likely views (25th, 50th, and 75th percentile) from a creator's recent posts, after setting aside pinned, too-recent, duplicate, and outlier posts and listing why. It turns the quote into best, typical, and worst cost per 1,000 views, then rates it through three separate lenses: your own target, your past deals, and an optional market range. It ships no market numbers of its own, marks its unsourced defaults as assumptions, and runs entirely in the browser, so nothing entered is uploaded.",
+    capabilities: [
+      {
+        title: "A verdict that explains itself",
+        detail:
+          "Overpriced, Fair, Borderline, or Underpriced per lens, never blended into one score, with every excluded post listed and a warning when sponsored reach may be overstated.",
+      },
+      {
+        title: "Counteroffer in two languages",
+        detail:
+          "A suggested rate based on typical or weak-case views, and a ready-to-send message in English or Bahasa Indonesia from a fixed template.",
+      },
+      {
+        title: "Shortlist ranking & export",
+        detail:
+          "One quotes file and one posts file rank many creators by value for money, with CSV export.",
+      },
+      {
+        title: "Calibration check",
+        detail:
+          "Hides each creator's newest post, predicts it from the rest, and reports how often the real views land in the predicted range.",
+      },
+    ],
+    stats: [
+      { value: "329", label: "synthetic scenarios matched by a second implementation", note: "Checked on every change" },
+      { value: "100 / 100", label: "Lighthouse performance and accessibility", note: "Mobile, live site, Dec 2026" },
+    ],
+    impact: [
+      {
+        text: "The pricing engine matches a second implementation, written in Python from the specification, on all 329 synthetic scenarios. The comparison runs in CI on every change.",
+        caveat: "Shows the maths follows the specification, not that the estimates are accurate for real creators.",
+      },
+      {
+        text: "Scored 100 for performance and 100 for accessibility in Lighthouse on both pages of the live site.",
+        caveat: "Three mobile runs per page on 23 December 2026.",
+      },
+    ],
+    contribution:
+      "Set the problem, the scope, and the pricing decisions: leading with the buyer's own target instead of market averages, comparing past deals by distinct creator, and warning when an estimate may flatter the quote. Reviewed each phase before release.",
+    tech: ["TypeScript", "Next.js", "Python", "NumPy", "Vitest", "Playwright", "GitHub Actions"],
+    link: {
+      label: "ratelens-kol.vercel.app",
+      shortLabel: "Try the live demo ↗",
+      href: "https://ratelens-kol.vercel.app",
+    },
+  },
+  {
     slug: "course-recommender",
     title: "Personalized Online Course Recommender",
     summary:

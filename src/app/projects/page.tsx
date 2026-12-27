@@ -9,7 +9,7 @@ import { projects } from "@/content/projects";
 export const metadata: Metadata = pageMetadata({
   title: "Projects — Haydar Rizaldy",
   description:
-    "Selected work by Haydar Rizaldy: internal tools, research, and machine-learning projects, each with a case study.",
+    "Selected work by Haydar Rizaldy: internal and personal tools, research, and machine-learning projects, each with a case study.",
   path: "/projects",
 });
 
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
       <Container className="py-20 sm:py-28">
         <PageHeader eyebrow="Projects" title="Projects & Case Studies">
           <p>
-            Internal tools, research, and machine-learning work — each with a case study
+            Internal and personal tools, research, and machine-learning work — each with a case study
             covering the challenge, the solution, and my contribution.
           </p>
         </PageHeader>
