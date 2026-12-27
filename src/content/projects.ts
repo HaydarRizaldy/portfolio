@@ -38,6 +38,7 @@ export type Project = {
   authors?: string;
   tech: string[];
   link?: { label: string; href: string; shortLabel?: string };
+  repositoryUrl?: string; // public repo, when `link` points somewhere else
   datePublished?: string;
   repositoryNote?: string;
 };
@@ -337,6 +338,7 @@ export const projects: Project[] = [
       shortLabel: "Try the live demo ↗",
       href: "https://ratelens-kol.vercel.app",
     },
+    repositoryUrl: "https://github.com/HaydarRizaldy/rate-lens",
   },
   {
     slug: "course-recommender",

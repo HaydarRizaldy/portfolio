@@ -271,6 +271,16 @@ export default async function CaseStudyPage({
                   {project.link.shortLabel ?? `${project.link.label} ↗`}
                 </a>
               )}
+              {project.repositoryUrl && (
+                <a
+                  href={project.repositoryUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 block w-full rounded-lg border border-line bg-surface px-3 py-2 text-center text-xs leading-snug text-accent transition-colors hover:border-accent/50"
+                >
+                  View code on GitHub ↗
+                </a>
+              )}
             </div>
           </aside>
         </div>

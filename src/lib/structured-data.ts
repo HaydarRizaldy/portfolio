@@ -63,9 +63,11 @@ export function projectStructuredData(project: Project) {
           "@id": `${siteUrl}/#person`,
         },
         keywords: [...project.tags, ...project.tech],
-        ...(project.link?.href.startsWith("https://github.com/")
-          ? { codeRepository: project.link.href }
-          : {}),
+        ...(project.repositoryUrl
+          ? { codeRepository: project.repositoryUrl }
+          : project.link?.href.startsWith("https://github.com/")
+            ? { codeRepository: project.link.href }
+            : {}),
       };
 
   return {
