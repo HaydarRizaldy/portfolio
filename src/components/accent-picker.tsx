@@ -12,7 +12,7 @@ type AccentColors = {
 
 const DEFAULT_HUE = 174; // original teal
 const PRESETS = [
-  { hue: DEFAULT_HUE, label: "Original teal", color: "var(--accent)" },
+  { hue: 95, label: "Lime", color: "hsl(95 78% 42%)" },
   { hue: 212, label: "Blue", color: "hsl(212 78% 42%)" },
   { hue: 265, label: "Violet", color: "hsl(265 78% 42%)" },
   { hue: 155, label: "Emerald", color: "hsl(155 78% 42%)" },
@@ -171,9 +171,7 @@ export function AccentPicker() {
               <button
                 key={preset.label}
                 type="button"
-                // The teal swatch restores the original palette exactly, not
-                // a computed approximation of it.
-                onClick={() => (preset.hue === DEFAULT_HUE ? reset() : apply(preset.hue))}
+                onClick={() => apply(preset.hue)}
                 aria-label={`${preset.label} accent`}
                 aria-pressed={hue === preset.hue}
                 className={`size-6 rounded-full border transition-[transform,box-shadow] hover:scale-110 active:scale-90 ${
